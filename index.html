@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrimeHaus – Modern Home Support in Orlando, FL</title>
+  <meta name="description" content="Tech-savvy home support in Orlando, FL. Smart home setup, TV & media setup, Wi-Fi, light fixtures, furniture assembly & minor repairs. Same-week service starting at $75." />
+  <meta name="theme-color" content="#f7f6f2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f7f6f2;
+      --bg2: #f0efe9;
+      --white: #ffffff;
+      --green: #0e8f68;
+      --green-light: #e8f5f0;
+      --green-border: #b2ddd0;
+      --ink: #111111;
+      --ink2: #444444;
+      --ink3: #888888;
+      --ink4: #aaaaaa;
+      --border: #e8e5de;
+      --amber: #f59e0b;
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+      --shadow-md: 0 2px 12px rgba(0,0,0,0.09);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; padding-bottom: 76px; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,246,242,0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px; height: 52px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { display: flex; flex-direction: column; line-height: 1.2; text-decoration: none; }
+    .nav-logo { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--green); }
+    .nav-sub { font-size: 11px; font-weight: 500; color: var(--ink3); }
+    .nav-phone { font-size: 15px; font-weight: 600; color: var(--green); text-decoration: none; display: flex; align-items: center; gap: 5px; }
+
+    /* PAGE */
+    .page { max-width: 580px; margin: 0 auto; padding: 0 20px; }
+
+    /* HERO */
+    .hero { padding: 40px 0 28px; }
+    .hero-brand { margin-bottom: 18px; }
+    .hero-brand-name { font-size: 22px; font-weight: 900; color: var(--ink); letter-spacing: -0.5px; line-height: 1.1; }
+    .hero-brand-name span { color: var(--green); }
+    .hero-brand-tag { font-size: 13px; font-weight: 500; color: var(--ink3); margin-top: 2px; }
+    .hero-heading { font-size: clamp(38px, 9vw, 54px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px; color: var(--ink); margin-bottom: 14px; }
+    .hero-heading span { color: var(--green); }
+    .hero-sub { font-size: 15px; color: var(--ink2); line-height: 1.55; margin-bottom: 12px; }
+    .same-week { display: inline-flex; align-items: center; gap: 5px; font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 28px; }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    /* BUTTONS */
+    .btn-primary { display: inline-flex; align-items: center; gap: 7px; background: var(--green); color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: var(--radius-sm); text-decoration: none; }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 7px; background: var(--white); color: var(--ink); border: 1px solid var(--border); font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: var(--radius-sm); text-decoration: none; box-shadow: var(--shadow-sm); }
+    .btn-primary-lg { display: inline-flex; align-items: center; gap: 7px; background: var(--green); color: #fff; font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: var(--radius-sm); text-decoration: none; }
+    .btn-secondary-lg { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.18); font-size: 15px; font-weight: 600; padding: 14px 24px; border-radius: var(--radius-sm); text-decoration: none; }
+
+    /* IMAGES */
+    .img-wrap { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+    .img-wrap img { width: 100%; display: block; object-fit: cover; }
+    .img-wrap.hero-img img { aspect-ratio: 3/4; object-position: center 30%; }
+    .img-wrap.lifestyle-img img { aspect-ratio: 3/4; object-position: center 40%; }
+
+    /* SPACERS */
+    .gap-sm { height: 12px; }
+    .gap-md { height: 24px; }
+    .gap-lg { height: 32px; }
+
+    /* CRED STRIP */
+    .cred-strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 16px 0 6px;
+      font-size: 12px; font-weight: 600; color: var(--ink3);
+    }
+    .cred-strip strong { color: var(--ink); font-weight: 700; }
+    .cred-strip .dot { color: var(--border); }
+    .trust-line { text-align: center; font-size: 12px; color: var(--ink4); font-style: italic; margin-bottom: 4px; }
+
+    /* SECTION LABEL */
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink2); margin-bottom: 4px; }
+    .section-sublabel { font-size: 13px; color: var(--ink3); margin-bottom: 14px; font-style: italic; }
+
+    /* CARD */
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; }
+    .card-body { padding: 20px; }
+    .card-body + .card-body { border-top: 1px solid var(--border); }
+
+    /* SERVICES GRID */
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .svc-tile { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); padding: 14px 12px; display: flex; align-items: flex-start; gap: 9px; }
+    .svc-icon { color: var(--green); flex-shrink: 0; margin-top: 1px; }
+    .svc-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+    .svc-desc { font-size: 12px; color: var(--ink3); line-height: 1.35; }
+
+    /* PRICING */
+    .pricing-row { display: flex; align-items: center; justify-content: space-between; }
+    .price-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+    .price-val { font-size: 40px; font-weight: 900; color: var(--ink); line-height: 1; letter-spacing: -2px; }
+    .price-right { text-align: right; }
+    .price-free { font-size: 14px; font-weight: 700; color: var(--green); margin-bottom: 2px; }
+    .price-note { font-size: 12px; color: var(--ink3); }
+
+    /* ALT BG SECTION */
+    .alt-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 20px; }
+    .alt-inner { max-width: 580px; margin: 0 auto; }
+
+    /* TRUST GRID */
+    .trust-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .trust-tile { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); padding: 14px 12px; display: flex; gap: 10px; align-items: flex-start; }
+    .trust-icon { color: var(--green); flex-shrink: 0; margin-top: 1px; }
+    .trust-text strong { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .trust-text span { font-size: 11px; color: var(--ink3); line-height: 1.35; }
+
+    /* PROCESS */
+    .step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .step:first-child { padding-top: 0; }
+    .step:last-child { border-bottom: none; padding-bottom: 0; }
+    .step-num { width: 26px; height: 26px; background: var(--green-light); border: 1px solid var(--green-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--green); flex-shrink: 0; }
+    .step-content strong { display: block; font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+    .step-content span { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+
+    /* TESTIMONIALS */
+    .testimonials { display: flex; flex-direction: column; gap: 8px; }
+    .review-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 20px; }
+    .review-stars { color: var(--amber); font-size: 13px; margin-bottom: 8px; }
+    .review-text { font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+    .review-name { font-size: 12px; font-weight: 600; color: var(--ink3); }
+    .review-source { font-size: 11px; color: var(--ink4); }
+
+    /* CONTACT — green-tinted dark */
+    .contact-section {
+      background: #0a3d2b;
+      padding: 36px 24px;
+      margin-top: 32px;
+    }
+    .contact-inner { max-width: 580px; margin: 0 auto; text-align: center; }
+    .contact-inner h2 { font-size: 22px; font-weight: 900; color: #ffffff; margin-bottom: 8px; letter-spacing: -0.5px; }
+    .contact-inner p { font-size: 13px; color: rgba(255,255,255,0.55); margin-bottom: 24px; line-height: 1.6; max-width: 300px; margin-left: auto; margin-right: auto; }
+    .big-phone { display: block; font-size: clamp(28px, 7vw, 42px); font-weight: 900; color: #ffffff; text-decoration: none; margin-bottom: 24px; letter-spacing: -1px; }
+    .contact-ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer { background: #0a3d2b; border-top: 1px solid rgba(255,255,255,0.07); padding: 24px; text-align: center; }
+    .footer-logo { font-weight: 900; font-size: 15px; color: rgba(255,255,255,0.8); margin-bottom: 6px; letter-spacing: -0.3px; }
+    .footer-logo span { color: var(--green); }
+    footer p { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+
+    /* STICKY BAR */
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--white); border-top: 1px solid var(--border); padding: 10px 16px; display: flex; gap: 8px; z-index: 200; box-shadow: 0 -2px 12px rgba(0,0,0,0.08); }
+    .sticky-bar a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 14px; font-weight: 600; padding: 12px; border-radius: var(--radius-sm); text-decoration: none; }
+    .sticky-text { background: var(--green-light); border: 1px solid var(--green-border); color: var(--green); }
+    .sticky-call { background: var(--green); color: #fff; }
+
+    @media (min-width: 640px) { .sticky-bar { display: none; } body { padding-bottom: 0; } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-brand">
+      <div class="nav-logo">Prime<span>Haus</span></div>
+      <div class="nav-sub">Modern Home Support</div>
+    </a>
+    <a href="tel:+17868048606" class="nav-phone">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      (786) 804-8606
+    </a>
+  </nav>
+
+  <div class="alt-section" style="border-top:none;">
+    <div class="alt-inner">
+    <div class="hero">
+      <h1 class="hero-heading">Your home,<br><span>taken care of.</span></h1>
+      <p class="hero-sub">Tech-savvy professionals. Clean, respectful in-home service.</p>
+      <div class="same-week">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Same-week availability
+      </div>
+      <div class="hero-ctas">
+        <a href="sms:+17868048606&body=Hi, I found your flyer and I'd like a free quote." class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Text Us
+        </a>
+        <a href="tel:+17868048606" class="btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+
+      <!-- HERO IMAGE -->
+      <div class="img-wrap hero-img">
+        <img src="Hero Image for Prime Haus.png" alt="Modern living room with wall-mounted TV setup by PrimeHaus" />
+      </div>
+    </div>
+
+    <!-- CREDIBILITY STRIP -->
+    <div class="cred-strip">
+      <strong>1,250+ Projects Completed</strong>
+      <span class="dot">•</span>
+      <span>Serving East Orlando</span>
+    </div>
+
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="gap-lg"></div>
+
+    <!-- SERVICES + PRICING -->
+    <div class="section-label">What we do</div>
+    <div class="services-grid">
+      <div class="svc-tile">
+        <div class="svc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div><div class="svc-name">Smart Home Setup</div><div class="svc-desc">Thermostats, cameras, doorbells</div></div>
+      </div>
+      <div class="svc-tile">
+        <div class="svc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
+        <div><div class="svc-name">TV & Media Setup</div><div class="svc-desc">Mounting, soundbars, streaming</div></div>
+      </div>
+      <div class="svc-tile">
+        <div class="svc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg></div>
+        <div><div class="svc-name">Wi-Fi & Router</div><div class="svc-desc">Setup, optimization, dead zones</div></div>
+      </div>
+      <div class="svc-tile">
+        <div class="svc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+        <div><div class="svc-name">Light Fixtures</div><div class="svc-desc">Swap, install, smart bulbs</div></div>
+      </div>
+      <div class="svc-tile">
+        <div class="svc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div>
+        <div><div class="svc-name">Furniture Assembly</div><div class="svc-desc">IKEA, Wayfair, flat-pack</div></div>
+      </div>
+      <div class="svc-tile">
+        <div class="svc-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <div><div class="svc-name">Minor Repairs</div><div class="svc-desc">Doors, hinges, hardware</div></div>
+      </div>
+    </div>
+
+    <div class="gap-sm"></div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="pricing-row">
+          <div>
+            <div class="price-label">Starting at</div>
+            <div class="price-val">$75</div>
+          </div>
+          <div class="price-right">
+            <div class="price-free">Free quote</div>
+            <div class="price-note">Local and responsive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gap-lg"></div>
+
+    <!-- LIFESTYLE IMAGE -->
+    <div class="img-wrap lifestyle-img">
+      <img src="Lifestyle Image for Prime Haus.png" alt="Homeowners enjoying their space after PrimeHaus home setup" />
+    </div>
+
+    <div class="gap-lg"></div>
+
+  </div>
+
+  <!-- WHY PRIMEHAUS — slightly darker bg -->
+  <div class="alt-section">
+    <div class="alt-inner">
+      <div class="section-label">Why PrimeHaus</div>
+      <div class="trust-grid">
+        <div class="trust-tile">
+          <div class="trust-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+          <div class="trust-text"><strong>Respectful service</strong><span>Clean, professional in-home visits</span></div>
+        </div>
+        <div class="trust-tile">
+          <div class="trust-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="trust-text"><strong>Same-week</strong><span>Fast scheduling, no long waits</span></div>
+        </div>
+        <div class="trust-tile">
+          <div class="trust-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+          <div class="trust-text"><strong>Fast communication</strong><span>We respond quickly, every time</span></div>
+        </div>
+        <div class="trust-tile">
+          <div class="trust-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="trust-text"><strong>Locally operated</strong><span>Serving East Orlando</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <div class="gap-lg"></div>
+
+    <!-- PROCESS -->
+    <div class="section-label">How it works</div>
+    <div class="section-sublabel">Easy from start to finish</div>
+    <div class="card">
+      <div class="card-body">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content"><strong>Text or Call</strong><span>Reach out and tell us what you need. We respond fast.</span></div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content"><strong>Send Photos or Details</strong><span>A quick photo helps us quote faster and show up prepared.</span></div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content"><strong>We Schedule & Show Up</strong><span>Same-week service. Clean, professional, done right.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gap-lg"></div>
+
+  </div>
+
+  <!-- TESTIMONIALS — alt bg matching Why PrimeHaus -->
+  <div class="alt-section">
+    <div class="alt-inner">
+      <div class="section-label">What homeowners say</div>
+      <div class="testimonials">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Fast response to my inquiry. Excellent communication each step of the way. Did a quality job very quickly. Reasonable rates. Outstanding personality."</p>
+          <div class="review-name">Carol L.</div>
+          <div class="review-source">Yelp · 5.0</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Very professional and detail oriented, kept me in the loop throughout the process. Hired for one job but then hired for all 8 other projects…"</p>
+          <div class="review-name">Makeya A.</div>
+          <div class="review-source">Yelp · 5.0</div>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Job completed perfectly and professionally, fantastic service. 10/10 recommended."</p>
+          <div class="review-name">Kiran P.</div>
+          <div class="review-source">Yelp · 5.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT — deep green -->
+  <div class="contact-section">
+    <div class="contact-inner">
+      <h2>Text photos for a fast quote.</h2>
+      <p>Send photos or details of your project and we'll respond as soon as possible.</p>
+      <a href="tel:+17868048606" class="big-phone">(786) 804-8606</a>
+      <div class="contact-ctas">
+        <a href="sms:+17868048606&body=Hi, I found your flyer and I'd like a free quote." class="btn-primary-lg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Text Photos for a Fast Quote
+        </a>
+        <a href="tel:+17868048606" class="btn-secondary-lg">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call Now
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER — deep green continuation -->
+  <footer>
+    <div class="footer-logo">Prime<span>Haus</span></div>
+    <p>Locally operated · Fast communication · Professional service<br>
+    East Orlando, FL · <a href="mailto:support@primehaus.co" style="color:var(--green);text-decoration:none;">support@primehaus.co</a></p>
+  </footer>
+
+  <!-- STICKY BAR -->
+  <div class="sticky-bar">
+    <a href="sms:+17868048606&body=Hi, I found your flyer and I'd like a free quote." class="sticky-text">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Text Us
+    </a>
+    <a href="tel:+17868048606" class="sticky-call">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.64A2 2 0 012 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call Now
+    </a>
+  </div>
+
+</body>
+</html>
